@@ -504,9 +504,37 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+    body.site-paused > :not(#site-paused-notice) { display: none !important; }
+    #site-paused-notice {
+      position: fixed;
+      z-index: 99999;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      padding: 24px;
+      background: #f5f5f1;
+      color: #242520;
+      font-family: "DM Sans", Arial, sans-serif;
+      text-align: center;
+    }
+    #site-paused-notice h1 {
+      margin: 0;
+      font: 800 clamp(26px, 6vw, 42px)/1.15 "Manrope", "DM Sans", Arial, sans-serif;
+    }
+    #site-paused-notice p {
+      max-width: 440px;
+      margin: 14px auto 0;
+      color: #66675f;
+      font-size: 15px;
+      line-height: 1.65;
+    }
   </style>
 </head>
-<body class="intro-active">
+<body class="intro-active site-paused">
+  <main id="site-paused-notice" role="main">
+    <h1>ShoopyMail sedang diperbarui</h1>
+    <p>Layanan sementara ditutup selama kami menyiapkan platform yang lebih stabil. Silakan coba kembali nanti.</p>
+  </main>
   <div class="welcome-screen" id="welcome-screen" role="status" aria-live="polite" aria-atomic="true">
     <div class="welcome-content">
       <div class="welcome-scene is-active" id="welcome-greeting">
